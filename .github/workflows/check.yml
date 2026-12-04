@@ -1,20 +1,42 @@
-name: check
+name: Check
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  build:
+  check:
+    name: Specs, renders and committed boards
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install jinja2 pyyaml
-      - name: Examples are complete, valid and render
+      - run: pip install -r requirements.txt
+
+      - name: Examples are complete and valid
         run: |
           for spec in examples/*/spec.yaml; do
             python generator/generate.py build "$spec" -o "/tmp/$(basename "$(dirname "$spec")")" --strict
           done
+
+      - name: Committed boards match their specs
+        # Each example's out/index.html must be what the spec builds today.
+        # If this fails, rebuild the example and commit the new output.
+        run: |
+          for spec in examples/*/spec.yaml; do
+            name=$(basename "$(dirname "$spec")")
+            if ! diff -q "/tmp/$name/index.html" "examples/$name/out/index.html"; then
+              echo "::error::examples/$name/out is out of date. Run: python generator/generate.py build $spec -o examples/$name/out --pdf --png"
+              exit 1
+            fi
+          done
+
       - name: Starter template renders
         run: python generator/generate.py build template/spec.yaml -o /tmp/template

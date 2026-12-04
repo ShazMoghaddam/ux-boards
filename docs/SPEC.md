@@ -117,9 +117,13 @@ A block is a one-key mapping, with options as extra keys:
 | `checklist` | list of text | |
 | `success` | anything (draws a tick) | |
 | `code` | monospace text, e.g. a reference | |
+| `image` | caption text, or `true` for none | `ratio` (CSS aspect ratio, default `4 / 3`) |
+| `tiles` | list of `{title, meta, value, tag, warn}` | `cols` (default 2), `ratio` (default `4 / 5`) |
 | `columns` | list of block lists | |
 | `divider` | `true` | |
 | `spacer` | height in px | |
+
+`image` draws a placeholder: a crossed box in wireframes, a flat tint in styled screens. `tiles` is a grid of cards with an image, a title, a line of detail, a value and an optional tag in the corner. Use it for products, rooms, listings or anything people choose by looking. `warn: true` draws the tag in the warning colour.
 
 An unknown block type renders as a red dashed box, so typos are easy to spot.
 

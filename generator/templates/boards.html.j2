@@ -67,6 +67,11 @@
 {% elif t == 'code' %}<div class="code">{{ v }}</div>
 {% elif t == 'divider' %}<hr class="divider">
 {% elif t == 'spacer' %}<div style="height: {{ v }}px"></div>
+{% elif t == 'image' %}<figure class="img" style="aspect-ratio: {{ b.ratio | default('4 / 3') }}">{% if v is string %}<figcaption>{{ v }}</figcaption>{% endif %}</figure>
+{% elif t == 'tiles' %}<div class="tiles" style="--n: {{ b.cols | default(2) }}">{% for it in v %}<div class="tile">
+  <figure class="img" style="aspect-ratio: {{ b.ratio | default('4 / 5') }}">{% if it.tag is defined %}<span class="tag{{ ' warn' if it.warn is defined and it.warn }}">{{ it.tag }}</span>{% endif %}</figure>
+  <div class="tile-title">{{ it.title }}</div>{% if it.meta is defined %}<div class="tile-meta">{{ it.meta }}</div>{% endif %}{% if it.value is defined %}<div class="num tile-value">{{ it.value }}</div>{% endif %}
+</div>{% endfor %}</div>
 {% elif t == 'columns' %}<div class="b-cols" style="--n: {{ v|length }}">{% for col in v %}<div>{% for x in col %}{{ block(x) }}{% endfor %}</div>{% endfor %}</div>
 {% else %}<div class="b-unknown">Unknown block “{{ t }}”</div>
 {% endif %}
@@ -121,8 +126,8 @@
 <style>
 @page { size: {{ W }}px {{ H }}px; margin: 0; }
 :root { --W: {{ W }}px; --H: {{ H }}px; --PAD: {{ PAD }}px;
-  --serif: {{ (type.serif | default({})).family | default("Georgia, 'Times New Roman', serif") }};
-  --sans: {{ (type.sans | default({})).family | default("'Helvetica Neue', Helvetica, Arial, sans-serif") }}; }
+  --serif: {{ (type.serif | default({})).family | default("Georgia, 'Times New Roman', serif") | css }};
+  --sans: {{ (type.sans | default({})).family | default("'Helvetica Neue', Helvetica, Arial, sans-serif") | css }}; }
 {{ css | safe }}
 </style>
 </head>

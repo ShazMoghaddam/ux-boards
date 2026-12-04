@@ -16,6 +16,7 @@ from pathlib import Path
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markupsafe import Markup
 
 HERE = Path(__file__).resolve().parent
 TEMPLATES = HERE / "templates"
@@ -212,6 +213,10 @@ def render_html(spec: dict) -> str:
     env.tests["mapping"] = lambda v: isinstance(v, dict)
     env.tests["sequence"] = lambda v: isinstance(v, list)
     env.filters["slug"] = lambda v: re.sub(r"[^a-z0-9]+", "-", str(v).lower()).strip("-")
+    # Values written inside <style>. HTML escaping would turn 'DM Sans' into
+    # &#39;DM Sans&#39;, which CSS ignores, so strip anything that could break
+    # out of the declaration instead and leave quotes as they are.
+    env.filters["css"] = lambda v: Markup(re.sub(r"[<>{};\\]", "", str(v)))
     css = (TEMPLATES / "boards.css").read_text(encoding="utf-8")
     return env.get_template("boards.html.j2").render(css=css, **view_model(spec))
 

@@ -25,11 +25,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install jinja2 pyyaml
+      - run: pip install -r requirements.txt
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp site/index.html _site/
+          cp site/index.html assets/social-preview.png _site/
           for ex in examples/*/; do
             name=$(basename "$ex")
             mkdir -p "_site/$name"

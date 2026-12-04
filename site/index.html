@@ -3,65 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ux-boards examples</title>
-<meta name="description" content="Turn one YAML file into UX documentation boards: information architecture, navigation by screen size, wireframes and a visual system.">
+<title>ux-boards · UX documentation from one YAML file</title>
+<meta name="description" content="Turn one YAML file into UX documentation boards: information architecture, navigation by screen size, wireframes, a visual system with contrast checks, and styled screens.">
+<meta property="og:title" content="ux-boards · UX documentation from one YAML file">
+<meta property="og:description" content="Plan a product's structure, navigation, wireframes and visual system before you build it. Three worked examples, from a bookshop to a clothing shop.">
+<meta property="og:image" content="https://shazmoghaddam.github.io/ux-boards/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-  :root { --ink: #1D1D1D; --muted: #5E5E5E; --rule: #DADADA; --bg: #FFFFFF; --shelf: #F4F4F2; }
-  @media (prefers-color-scheme: dark) { :root { --ink: #EDEDED; --muted: #A8A8A8; --rule: #3A3A3A; --bg: #161616; --shelf: #1F1F1F; } }
+  :root {
+    --ink: #1D1D1D; --muted: #5E5E5E; --rule: #DADADA; --bg: #FFFFFF; --shelf: #F4F4F2;
+    --coral: #E4572E; --coral-ink: #B53D1A; --coral-tint: #FCE9E3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #EDEDED; --muted: #A8A8A8; --rule: #3A3A3A; --bg: #161616; --shelf: #202020; --coral-ink: #FF8A66; --coral-tint: #3A211A; }
+  }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 'Helvetica Neue', Helvetica, Arial, sans-serif; }
-  main { max-width: 1080px; margin: 0 auto; padding: 56px 20px 80px; }
-  .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.05; margin: 8px 0 14px; letter-spacing: -.02em; }
-  .lede { font-size: 19px; max-width: 680px; color: var(--muted); margin: 0 0 22px; }
+  main { max-width: 1120px; margin: 0 auto; padding: 64px 20px 72px; }
   a { color: inherit; }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 44px; }
-  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--ink); border-radius: 4px; font-weight: 700; text-decoration: none; }
-  .btn.primary { background: var(--ink); color: var(--bg); }
-  hr { border: 0; border-top: 1px solid var(--ink); margin: 0 0 36px; }
-  .examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
-  .ex img { width: 100%; border: 1px solid var(--rule); border-radius: 6px; display: block; background: #fff; }
-  .ex h2 { font-size: 24px; margin: 18px 0 4px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--coral-ink); }
+  h1 { font-size: clamp(38px, 7vw, 68px); line-height: 1.02; margin: 10px 0 18px; letter-spacing: -.035em; max-width: 900px; }
+  h1 span { color: var(--coral); }
+  .lede { font-size: 20px; max-width: 700px; color: var(--muted); margin: 0 0 26px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 56px; }
+  .btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1.5px solid var(--ink); border-radius: 6px; font-weight: 700; text-decoration: none; }
+  .btn.primary { background: #C2410C; border-color: #C2410C; color: #fff; }
+  .btn:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 72px; }
+  .step { background: var(--shelf); border-radius: 10px; padding: 22px 22px 20px; border-top: 4px solid var(--coral); }
+  .step b { display: block; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--coral-ink); margin-bottom: 6px; }
+  .step h2 { font-size: 21px; margin: 0 0 6px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .sec-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 28px; }
+  .sec-title h2 { font-size: 28px; margin: 0; letter-spacing: -.02em; }
+  .sec-title span { color: var(--muted); font-size: 15px; }
+  .examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 36px 28px; }
+  .ex img { width: 100%; aspect-ratio: 1400 / 990; object-fit: cover; object-position: top left; border: 1px solid var(--rule); border-radius: 8px; display: block; background: #fff; transition: transform .2s; }
+  .ex a:hover img { transform: translateY(-3px); }
+  .ex .kind { display: inline-block; margin-top: 16px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--coral-tint); color: var(--coral-ink); padding: 3px 9px; border-radius: 4px; }
+  .ex h3 { font-size: 23px; margin: 8px 0 4px; }
   .ex p { margin: 0 0 12px; color: var(--muted); }
   .links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 600; }
-  section.use { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--rule); }
-  section.use h2 { font-size: 24px; margin: 0 0 12px; }
-  pre { background: var(--shelf); padding: 16px 18px; border-radius: 6px; overflow-x: auto; font: 14px/1.6 ui-monospace, Menlo, Consolas, monospace; }
-  footer { margin-top: 48px; font-size: 14px; color: var(--muted); }
+
+  .pair { margin-top: 76px; display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--rule); }
+  .pair > div { padding: 28px; }
+  .pair .them { background: var(--shelf); }
+  .pair .us { background: var(--coral-tint); }
+  .pair h3 { margin: 4px 0 8px; font-size: 22px; }
+  .pair p { margin: 0 0 12px; color: var(--muted); }
+  @media (max-width: 720px) { .pair { grid-template-columns: 1fr; } }
+
+  section.use { margin-top: 76px; }
+  pre { background: var(--shelf); padding: 18px 20px; border-radius: 8px; overflow-x: auto; font: 14px/1.7 ui-monospace, Menlo, Consolas, monospace; margin: 0; }
+
+  /* Two-tone diagonal footer: charcoal and coral */
+  footer { margin-top: 80px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px;
+    padding: 24px max(20px, calc((100vw - 1080px) / 2)); font-size: 14px;
+    background: linear-gradient(115deg, #1D1D1D 0 56%, #E4572E 56% 100%); }
+  footer p { margin: 0; }
+  footer p:first-child, footer p:first-child a { color: #F4F4F2; }
+  footer p:last-child, footer p:last-child a { color: #1D1D1D; }
+  footer a { font-weight: 700; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 720px) { footer { flex-direction: column; text-align: center; background: linear-gradient(172deg, #1D1D1D 0 52%, #E4572E 52% 100%); } }
 </style>
 </head>
 <body>
 <main>
-  <div class="eyebrow">ux-boards · examples</div>
-  <h1>UX documentation from one YAML file</h1>
-  <p class="lede">Information architecture, navigation by screen size, wireframes and a visual system with contrast checks, rendered as boards you can share or print. Both products below are fictional.</p>
+  <div class="eyebrow">ux-boards · open source · MIT</div>
+  <h1>Plan the whole UX <span>before</span> you build it.</h1>
+  <p class="lede">Describe a product in one YAML file. ux-boards turns it into print-ready boards: the structure, the navigation at every screen size, wireframes, a visual system with its contrast checked, and finished screens.</p>
   <div class="actions">
-    <a class="btn primary" href="https://github.com/ShazMoghaddam/ux-boards">View on GitHub</a>
+    <a class="btn primary" href="https://github.com/ShazMoghaddam/ux-boards">Get it on GitHub</a>
     <a class="btn" href="https://github.com/ShazMoghaddam/ux-boards/blob/main/docs/GUIDE.md">Read the method</a>
   </div>
-  <hr>
+
+  <div class="steps">
+    <div class="step"><b>Step 1</b><h2>Structure</h2><p>Sections ordered by how often people need them, every page with a route and a release, and the journeys that matter.</p></div>
+    <div class="step"><b>Step 2</b><h2>Visual system</h2><p>Colour tokens with WCAG contrast worked out for you, a type scale, components and one signature element.</p></div>
+    <div class="step"><b>Step 3</b><h2>Screens</h2><p>The same wireframes rendered in the visual system, as proof the first two steps work together.</p></div>
+  </div>
+
+  <div class="sec-title"><h2>Three worked examples</h2><span>Every name and number is invented</span></div>
   <div class="examples">
     <article class="ex">
-      <a href="bindery/"><img src="bindery/01-information-architecture.png" alt="Bindery information architecture board" loading="lazy"></a>
-      <h2>Bindery</h2>
-      <p>Stock and customer orders for independent bookshops. Staff-facing, used at the counter and in the back office.</p>
-      <div class="links"><a href="bindery/">All boards</a><a href="bindery/boards.pdf">PDF</a><a href="https://github.com/ShazMoghaddam/ux-boards/blob/main/examples/bindery/spec.yaml">The spec</a></div>
+      <a href="linden-and-loom/"><img src="linden-and-loom/07-product-laptop.png" alt="Linden &amp; Loom product page on a laptop, with the size strip and Add to bag button" loading="lazy"></a>
+      <span class="kind">Online shop · customer-facing</span>
+      <h3>Linden &amp; Loom</h3>
+      <p>An independent clothing shop that sells online and from one shop in town. Browsing, sizes with stock, a bag and checkout.</p>
+      <div class="links"><a href="linden-and-loom/">All boards</a><a href="linden-and-loom/boards.pdf">PDF</a><a href="https://github.com/ShazMoghaddam/ux-boards/blob/main/examples/linden-and-loom/spec.yaml">Spec</a></div>
     </article>
     <article class="ex">
       <a href="belaybook/"><img src="belaybook/06-visual-system.png" alt="Belaybook visual system board" loading="lazy"></a>
-      <h2>Belaybook</h2>
-      <p>Class and session booking for climbing gym members. Customer-facing, used mostly on a phone.</p>
-      <div class="links"><a href="belaybook/">All boards</a><a href="belaybook/boards.pdf">PDF</a><a href="https://github.com/ShazMoghaddam/ux-boards/blob/main/examples/belaybook/spec.yaml">The spec</a></div>
+      <span class="kind">Bookings · customer-facing</span>
+      <h3>Belaybook</h3>
+      <p>Class and session booking for climbing gym members. Used mostly on a phone, often in the changing room.</p>
+      <div class="links"><a href="belaybook/">All boards</a><a href="belaybook/boards.pdf">PDF</a><a href="https://github.com/ShazMoghaddam/ux-boards/blob/main/examples/belaybook/spec.yaml">Spec</a></div>
+    </article>
+    <article class="ex">
+      <a href="bindery/"><img src="bindery/01-information-architecture.png" alt="Bindery information architecture board" loading="lazy"></a>
+      <span class="kind">Back office · staff-facing</span>
+      <h3>Bindery</h3>
+      <p>Stock and customer orders for independent bookshops. Used at the counter and in the back office.</p>
+      <div class="links"><a href="bindery/">All boards</a><a href="bindery/boards.pdf">PDF</a><a href="https://github.com/ShazMoghaddam/ux-boards/blob/main/examples/bindery/spec.yaml">Spec</a></div>
     </article>
   </div>
+
+  <div class="pair">
+    <div class="them">
+      <div class="eyebrow">Before</div>
+      <h3>website-blueprint</h3>
+      <p>Decides what a business website needs and why: the modules, the owner dashboard, platform or custom, and how to pitch it.</p>
+      <a href="https://github.com/ShazMoghaddam/website-blueprint"><b>Read the blueprint</b></a>
+    </div>
+    <div class="us">
+      <div class="eyebrow">Then</div>
+      <h3>ux-boards</h3>
+      <p>Plans that site screen by screen: structure, navigation, wireframes and a visual system you can hand to whoever builds it.</p>
+      <a href="linden-and-loom/"><b>See the shop module planned out</b></a>
+    </div>
+  </div>
+
   <section class="use">
-    <h2>Make your own</h2>
+    <div class="sec-title"><h2>Make your own</h2><span>Python 3.10 or newer</span></div>
 <pre>git clone https://github.com/ShazMoghaddam/ux-boards.git && cd ux-boards
 pip install -r requirements.txt
 python generator/generate.py init projects/my-product
+python generator/generate.py check projects/my-product/spec.yaml
 python generator/generate.py build projects/my-product/spec.yaml -o projects/my-product/out</pre>
   </section>
-  <footer>Made by <a href="https://shazmoghaddam.github.io/">Shaz Moghaddam</a> in London. MIT licence.</footer>
 </main>
+<footer>
+  <p>ux-boards · <a href="https://github.com/ShazMoghaddam/ux-boards">GitHub</a> · MIT licence</p>
+  <p>Created by <a href="https://shazmoghaddam.github.io/">Shaz Moghaddam</a> · London · <a href="https://www.linkedin.com/in/shazmoghaddam/">LinkedIn</a></p>
+</footer>
 </body>
 </html>

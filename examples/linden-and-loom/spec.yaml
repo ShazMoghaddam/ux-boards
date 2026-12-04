@@ -1,0 +1,425 @@
+# Worked example: Linden & Loom, a fictional independent clothing shop that
+# sells online and from one shop in town. Every name, number and person below
+# is invented. Bindery is staff-facing and Belaybook books classes; this one is
+# an online shop, so it shows the boards for browsing, sizes, a bag and checkout.
+# It is also the shop module from website-blueprint
+# (https://github.com/ShazMoghaddam/website-blueprint) planned as real screens.
+# Build it with:
+#   python generator/generate.py build examples/linden-and-loom/spec.yaml -o examples/linden-and-loom/out --pdf --png
+
+project:
+  name: Linden & Loom
+  short: LL
+  tagline: An independent clothing shop, online and on Hollins Lane
+
+release_labels:
+  1: First release
+  2: Next release
+
+# ------------------------------------------------------------------ Step 1: structure
+ia:
+  intro: >-
+    Five sections, ordered by how often a shopper opens them. The path from a photo to a size
+    to paying is the shortest one. Visual style comes in step 2.
+  sections:
+    - route: /
+      name: Home
+      question: What's new, and what's worth a look today?
+      pages:
+        - name: Home
+          note: This week's edit, new in, shop by category
+        - name: Search
+          route: /search
+          note: Results with your size already set
+    - route: /shop
+      name: Shop
+      question: What do you have in my size?
+      pages:
+        - name: Category
+          route: /shop/:category
+          note: Filter by size, colour and price
+        - name: Product
+          route: /shop/p/:slug
+          note: Photos, sizes with stock, fit, Goes with
+        - name: Size guide
+          route: /shop/size-guide
+          note: Measurements in cm and inches
+        - name: Saved items
+          route: /shop/saved
+          release: 2
+          note: Hearted pieces, with price drops
+    - route: /bag
+      name: Bag
+      question: What am I buying, and what will it cost?
+      pages:
+        - name: Bag
+          note: Change size or quantity; delivery cost shown
+        - name: Checkout
+          route: /checkout
+          note: Collect or deliver, details, pay
+        - name: Order confirmed
+          route: /checkout/done
+          note: Order number, when and where
+    - route: /orders
+      name: Orders
+      question: Where is my order, and can I send it back?
+      pages:
+        - name: Orders
+          note: Newest first, status in words
+        - name: Order
+          route: /orders/:id
+          note: Tracking, collection code, invoice
+        - name: Start a return
+          route: /orders/:id/return
+          note: Items and a reason, then a drop-off code
+        - name: Swap a size
+          route: /orders/:id/swap
+          release: 2
+          note: Swap sizes in one step
+    - route: /account
+      name: Account
+      question: Who you are to the shop.
+      pages:
+        - name: Details and addresses
+          route: /account/details
+        - name: My sizes
+          route: /account/sizes
+          release: 2
+          note: Pre-filters every category
+        - name: Notifications
+          release: 2
+          note: Back in stock, order ready, price drops
+
+  journeys:
+    - name: Buy something in my size
+      paths:
+        - [Home edit, Category, Filter by size, Product, Add to bag, Checkout, Order confirmed]
+    - name: My size has sold out
+      paths:
+        - [Product, "Sold out in M, see similar"]
+        - [{label: Notify me, release: 2}, {label: Back in stock, release: 2}, {label: Buy from the text, release: 2}]
+    - name: Send something back
+      paths:
+        - [Orders, Order, Start a return, Choose a reason, Drop-off code]
+
+  notes:
+    - title: Cross-links
+      body: A product shows what Goes with it. An order links back to each product, so buying again is one tap. The Home edit opens a category with filters set.
+    - title: Outside the sections
+      body: Sign in, and guest checkout. The shop page with address and hours. Not found. Payment declined, saying what to try next.
+    - title: Owner side
+      body: Stock, prices, orders and returns live in an owner dashboard. Chapter 04 of website-blueprint plans that side.
+    - title: The API needs two additions
+      body: 1. Stock per size in the category list, so sold-out sizes can be filtered. 2. An order status for "ready to collect".
+
+# ------------------------------------------------------------------ breakpoints
+breakpoints:
+  intro: >-
+    Shoppers browse on their phones, often in short bursts, so the phone gets the most care.
+    Tablets are for slower browsing on the sofa; laptops are where bigger baskets get checked out.
+  devices:
+    - kind: phone
+      name: Phone
+      range: under 768
+      description: Bottom tab bar, five labelled tabs. The bag count is always visible, and Add to bag stays pinned on a product.
+    - kind: tablet
+      name: Tablet
+      range: 768 to 1199
+      description: An 88 px rail. Three products per row, and the bag opens as a side sheet so browsing isn't lost.
+    - kind: desktop
+      name: Laptop 1200 to 1599 · Desktop 1600 and up
+      description: A 248 px sidebar. Four products per row, photos large on the product page with details beside them.
+  columns: [Phone, Tablet, Laptop and desktop]
+  patterns:
+    - pattern: Page actions
+      cells:
+        - One primary action pinned at the bottom; the rest in the header
+        - Primary and one secondary action in the header
+        - All actions in the header, primary rightmost
+    - pattern: Product grid
+      cells:
+        - Two per row; price and any stock warning under each photo
+        - Three per row
+        - Four per row; a second photo on hover, never information that only hover reveals
+    - pattern: Filters
+      cells:
+        - Filters button opens a bottom sheet with size first; active filters show as removable chips
+        - Filters button opens a popover; chips below the heading
+        - Inline filter bar; every choice visible
+    - pattern: Product photos
+      cells:
+        - Full width, swipe through, with a count like 1 of 5
+        - text: Photos on the left, details on the right; Add to bag always in view
+          span: 2
+    - pattern: Bag
+      cells:
+        - Its own page from the tab bar
+        - Side sheet over the page you were on
+        - Right panel over the page you were on
+    - pattern: Checkout
+      cells:
+        - Full-screen task; tabs hidden; Exit at top right
+        - text: A centred 560 px column with a step indicator; navigation hidden behind an Exit link
+          span: 2
+
+shell:
+  nav_foot: [Linden & Loom, Hollins Lane shop, Ana Reyes]
+
+# ------------------------------------------------------------------ screens
+screens:
+  - title: Home, phone and tablet
+    route: /
+    purpose: One edit at the top, then what's new, then every way into the shop. Nothing to sign in to before browsing.
+    frames:
+      - device: phone
+        nav: Home
+        appbar: {left: Linden & Loom, right: "Bag (2)"}
+        blocks:
+          - search: Search jumpers, coats, sizes
+          - image: Winter knitwear, this week's edit
+            ratio: 2 / 1
+          - heading: New in
+            link: See all
+          - tiles:
+              - {title: Fisherman rib jumper, meta: Undyed wool, value: "£85", tag: New}
+              - {title: Waxed field coat, meta: Olive, value: "£160", tag: "2 left in M", warn: true}
+          - heading: Shop by
+          - chips: [Knitwear, Coats, Shirts, Trousers, Accessories]
+      - device: tablet
+        nav: Home
+        blocks:
+          - header: Winter knitwear
+            eyebrow: This week's edit
+            text: Heavy wools and soft brushed cottons, made in small runs.
+            actions: [{value: Shop knitwear, kind: primary}]
+          - image: Edit photo
+            ratio: 16 / 7
+          - heading: New in
+            link: See all
+          - tiles:
+              - {title: Fisherman rib jumper, meta: Undyed wool, value: "£85", tag: New}
+              - {title: Waxed field coat, meta: Olive, value: "£160", tag: "2 left in M", warn: true}
+              - {title: Brushed flannel shirt, meta: Rust check, value: "£68"}
+            cols: 3
+          - callout: Free click and collect from our shop on Hollins Lane, usually ready in 2 hours.
+            link: Opening hours
+
+  - title: Knitwear, laptop
+    route: /shop/knitwear
+    purpose: Size first, because "do you have it in my size?" decides everything else. Sold-out sizes are filtered out, not shown and then refused.
+    frames:
+      - device: desktop
+        nav: Shop
+        blocks:
+          - header: Knitwear
+            small: true
+            actions: [Size guide]
+          - filters:
+              - {label: Size, value: M, select: true}
+              - {label: Colour, value: All, select: true}
+              - {label: Price, value: Any, select: true}
+              - {label: Sort, value: Newest, select: true}
+          - chips: [{label: Size M, removable: true}]
+          - text: 18 pieces in size M. Prices include VAT.
+            small: true
+          - tiles:
+              - {title: Fisherman rib jumper, meta: Undyed wool, value: "£85", tag: New}
+              - {title: Shetland crew, meta: Bottle green, value: "£95"}
+              - {title: Lambswool cardigan, meta: Oatmeal, value: "£110", tag: Last one in M, warn: true}
+              - {title: Merino roll neck, meta: Charcoal, value: "£78"}
+            cols: 4
+
+  - title: Product and checkout, phone
+    route: /shop/p/:slug · /checkout
+    purpose: Sizes show stock before you tap them. Checkout is three steps, one decision each, and the last one restates the total before anything is paid.
+    frames:
+      - device: phone
+        appbar: {left: "‹ Knitwear", right: "Bag (2)"}
+        blocks:
+          - image: Photo 1 of 5, swipe for more
+            ratio: 4 / 5
+          - title: Fisherman rib jumper
+            small: true
+          - text: £85 · Undyed British wool
+          - heading: Size
+            link: Size guide
+          - segments:
+              - {label: XS, sub: Sold out, state: todo}
+              - {label: S, sub: In stock, state: done}
+              - {label: M, sub: Your size, state: current}
+              - {label: L, sub: 2 left, state: progress}
+              - {label: XL, sub: In stock, state: done}
+        footer:
+          - button: Add M to bag · £85
+            full: true
+      - device: phone
+        appbar: {title: Checkout, right: "Exit ✕"}
+        blocks:
+          - stepper: {step: 1, total: 3}
+          - title: How would you like it?
+            small: true
+          - choices:
+              - {label: Collect from Hollins Lane, desc: "Free, usually ready in 2 hours", selected: true}
+              - {label: Standard delivery, desc: "£4.50, 2 to 3 working days"}
+              - {label: Next-day delivery, desc: "£7.95, order by 9pm"}
+        footer:
+          - button: Continue
+            full: true
+      - device: phone
+        appbar: {left: "‹ Back", title: Checkout, right: Exit}
+        blocks:
+          - stepper: {step: 3, total: 3}
+          - title: Check and pay
+            small: true
+          - rows:
+              - {label: "Fisherman rib jumper, M", value: "£85"}
+              - {label: "Wool beanie, one size", value: "£28"}
+              - [Collect from Hollins Lane, Free]
+              - {label: Total, value: "£113", strong: true}
+          - text: Free returns within 30 days, in the shop or by post.
+            muted: true
+            small: true
+        footer:
+          - button: Pay £113
+            full: true
+
+  - title: Product, laptop
+    route: /shop/p/:slug
+    style: styled
+    eyebrow: Step 3 · Screens in the visual system
+    purpose: The same structure as the phone, in oat and forest green. Photos lead, the size strip is the signature, and Add to bag never scrolls away.
+    frames:
+      - device: desktop
+        nav: Shop
+        blocks:
+          - columns:
+              - - image: Photo 1 of 5
+                  ratio: 4 / 5
+              - - eyebrow: Knitwear · New in
+                - title: Fisherman rib jumper
+                - text: £85 · Undyed British wool, knitted in Scotland
+                - heading: Size
+                  link: Size guide
+                - segments:
+                    - {label: XS, sub: Sold out, state: todo}
+                    - {label: S, sub: In stock, state: done}
+                    - {label: M, sub: Your size, state: current}
+                    - {label: L, sub: 2 left, state: progress}
+                    - {label: XL, sub: In stock, state: done}
+                - button: Add M to bag · £85
+                  full: true
+                - rows:
+                    - [Fit, "Relaxed, size down for a closer fit"]
+                    - [Fabric, 100% wool]
+                    - [Care, Hand wash cold]
+                - text: Free returns within 30 days, in the shop or by post.
+                  muted: true
+                  small: true
+        panel:
+          - heading: Goes with
+          - list:
+              - {title: Wool beanie, meta: Oatmeal · one size, value: "£28"}
+              - {title: Wide cord trousers, meta: Tobacco, value: "£92"}
+              - {title: Brushed flannel shirt, meta: Rust check, value: "£68"}
+          - buttons: [See the full edit]
+
+  - title: Category and order confirmed, phone
+    route: /shop/:category · /checkout/done
+    style: styled
+    eyebrow: Step 3 · Screens in the visual system
+    purpose: Stock warnings are words in amber, never colour alone. An order ends on a code the shopper shows at the till.
+    frames:
+      - device: phone
+        nav: Shop
+        blocks:
+          - header: Knitwear
+            small: true
+            actions: [Filters]
+          - chips: [{label: Size M, removable: true}]
+          - tiles:
+              - {title: Fisherman rib jumper, meta: Undyed wool, value: "£85", tag: New}
+              - {title: Shetland crew, meta: Bottle green, value: "£95"}
+              - {title: Lambswool cardigan, meta: Oatmeal, value: "£110", tag: Last one, warn: true}
+              - {title: Merino roll neck, meta: Charcoal, value: "£78"}
+      - device: phone
+        appbar: {title: Order confirmed}
+        blocks:
+          - success: true
+          - title: Thanks, Ana. Your order is in.
+            small: true
+          - text: We'll text you when it's ready to collect, usually within 2 hours.
+          - text: Collection code
+            muted: true
+            small: true
+          - code: LL 20471
+          - rows:
+              - [Collect from, "4 Hollins Lane"]
+              - [Open today, "9am to 6pm"]
+              - {label: Paid, value: "£113", strong: true}
+        footer:
+          - button: Track this order
+            full: true
+          - button: Keep shopping
+            kind: ghost
+            full: true
+
+# ------------------------------------------------------------------ Step 2: visual system
+visual:
+  intro: Oat and warm stone, one forest green for actions, and sizes drawn as a strip.
+  accessibility_note: >-
+    Every text colour passes WCAG AA on white (checked by the generator). Sold out, low stock
+    and your size are always words, never colour alone.
+  colours:
+    - {name: Charcoal, hex: "#1F1A17", use: "Text, totals rule, sizes in stock", token: ink}
+    - {name: Stone, hex: "#5C554F", use: "Secondary text, captions, prices on tiles", token: muted}
+    - {name: Forest, hex: "#2E4B3C", use: "Primary actions, links, your size", token: primary}
+    - {name: Sage tint, hex: "#E6EEE8", use: "Selected filter, current nav item, photo backdrop", role: fill, token: tint}
+    - {name: Oat, hex: "#F6F2EC", use: "Navigation, sheets behind content", role: fill, token: shelf}
+    - {name: Rule, hex: "#E4DED6", use: "Row dividers; input borders use Stone", role: line, token: rule}
+    - {name: Amber, hex: "#8A4B00", on: "#FBEFD9", use: "Low stock, last one", token: warning}
+    - {name: Red, hex: "#B42318", use: "Errors and payment problems only", token: danger}
+  rules:
+    - Stock is never green and red. "Sold out" and "2 left" are words; amber is for low stock only.
+    - Green means "do this" (Add to bag, Pay) or "this is yours" (your size). Nothing else.
+  type:
+    import_url: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap"
+    serif: {family: "'Playfair Display', Georgia, serif"}
+    sans: {family: "'DM Sans', 'Helvetica Neue', Arial, sans-serif"}
+    scale:
+      - {role: Page title, font: serif, size: 34, line: 40, weight: 600, sample: Fisherman rib jumper}
+      - {role: Section, font: serif, size: 22, line: 28, weight: 600, sample: Goes with}
+      - {role: Price and key figure, font: sans, size: 28, line: 34, weight: 600, tabular: true, sample: "£113"}
+      - {role: Label, font: sans, size: 16, line: 24, weight: 600, sample: Collect from Hollins Lane}
+      - {role: Body and tables, font: sans, size: 16, line: 24, weight: 400, sample: "Relaxed fit, size down for a closer fit."}
+      - {role: Caption, font: sans, size: 14, line: 20, weight: 400, muted: true, sample: "Undyed wool · £85"}
+  signature:
+    name: The size strip
+    description: The one signature element. Every size in a row, each with its stock in words, and yours picked out in green once you've chosen it. It sits under the photos on every product and inside the size filter.
+    segments:
+      - {label: XS, sub: Sold out, state: todo}
+      - {label: S, sub: In stock, state: done}
+      - {label: M, sub: Your size, state: current}
+      - {label: L, sub: 2 left, state: progress}
+      - {label: XL, sub: In stock, state: done}
+  components:
+    - buttons:
+        - {value: "Add to bag · £85", kind: primary}
+        - {value: Filters, kind: secondary}
+        - {value: Keep shopping, kind: ghost}
+        - {value: Remove from bag, kind: danger}
+        - {value: Sold out, kind: disabled}
+    - buttons: [{value: Focused, kind: focused}]
+    - fields:
+        - {label: Email, hint: For your receipt and collection text, value: ana.reyes@•••}
+        - {label: Postcode, error: "Enter a full postcode, like LS6 2AB", value: "LS6"}
+    - status:
+        - {label: In stock, shape: check}
+        - {label: Your size, shape: dot}
+        - {label: 2 left, shape: half}
+        - {label: Sold out, shape: dashed}
+        - {label: Last one, shape: warn}
+  tokens:
+    - [Spacing, "4, 8, 12, 16, 24, 32, 48 px"]
+    - [Corners, "4 px on photos and controls, 12 px on sheets; quiet, like a shop label"]
+    - [Photos, "4:5 for products, 16:7 for edits; one backdrop colour so the clothes lead"]
+    - [Targets, "48 px minimum on phone; size buttons never closer than 8 px"]

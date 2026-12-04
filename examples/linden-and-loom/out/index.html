@@ -1,0 +1,743 @@
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linden &amp; Loom UX boards</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&amp;display=swap"><style>
+@page { size: 1400px 990px; margin: 0; }
+:root { --W: 1400px; --H: 990px; --PAD: 56px;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', 'Helvetica Neue', Arial, sans-serif; }
+/* ux-boards stylesheet. Board chrome is neutral greyscale; screen frames read
+   their colours from CSS variables so the same markup renders as a wireframe
+   or in the project's visual system. */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #E9E9E9; }
+body { font: 14px/1.45 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1D1D1D; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media screen { body { padding: 24px 0; } .board { margin: 0 auto 24px; box-shadow: 0 1px 4px rgba(0,0,0,.12); } }
+code { font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; color: #555; }
+.small { font-size: 12px; }
+.muted { color: #666; }
+
+/* ---------------------------------------------------------------- board */
+.board { width: var(--W); height: var(--H); padding: var(--PAD); background: #fff; overflow: hidden; break-after: page; position: relative; }
+.bh { border-bottom: 1px solid #1D1D1D; padding-bottom: 20px; margin-bottom: 28px; }
+.bh h1 { font-size: 36px; line-height: 1.1; margin: 6px 0 10px; letter-spacing: -.01em; }
+.bh .lede { max-width: 760px; margin: 0; font-size: 15px; color: #333; }
+.bh-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+.eyebrow, .label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #555; }
+.label { font-weight: 600; margin-bottom: 8px; }
+.legend { display: flex; gap: 18px; font-size: 12px; white-space: nowrap; }
+.legend.small { white-space: normal; max-width: 330px; color: #444; display: block; }
+.mark { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #1D1D1D; font-size: 10px; flex: none; }
+.mark.next { border-style: dashed; color: #555; }
+
+/* ---------------------------------------------------------------- IA */
+.ia { display: grid; grid-template-columns: repeat(var(--n), 1fr); border-left: 1px solid #DDD; }
+.sec { padding: 0 18px; border-right: 1px solid #DDD; min-height: 360px; }
+.sec h2 { font-size: 20px; margin: 4px 0 6px; }
+.sec .q { margin: 0 0 12px; color: #333; min-height: 40px; }
+.pg { display: flex; gap: 10px; padding: 9px 0; border-top: 1px solid #E2E2E2; }
+.pg b { display: block; }
+.pg > div > code, .pg > div > span { display: block; font-size: 11.5px; }
+.pg > div > span { color: #555; }
+.journeys { margin-top: 26px; }
+.jr { display: grid; grid-template-columns: 160px 1fr; align-items: center; margin: 7px 0; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.step { border: 1px solid #1D1D1D; border-radius: 3px; padding: 3px 9px; font-size: 12px; }
+.step.end { background: #1D1D1D; color: #fff; }
+.step.next { border-style: dashed; }
+.arr, .or { color: #777; font-size: 12px; }
+.or { margin: 0 6px; }
+.notes { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 36px; margin-top: 24px; padding-top: 18px; border-top: 1px solid #DDD; }
+.notes p { margin: 0; font-size: 12.5px; }
+
+/* ---------------------------------------------------------------- breakpoints */
+.devices { display: flex; gap: 44px; align-items: flex-end; margin-bottom: 22px; }
+.devc h3 { font-size: 14px; margin: 12px 0 4px; }
+.devc p { margin: 0; font-size: 12px; max-width: 520px; color: #333; }
+.devc-phone { width: 210px; } .devc-tablet { width: 330px; } .devc-desktop, .devc-laptop { flex: 1; }
+.sketch { border: 1.5px solid #1D1D1D; border-radius: 12px; display: flex; position: relative; overflow: hidden; }
+.sketch i, .sketch b, .sketch em { display: block; height: 5px; background: #D5D5D5; border-radius: 3px; margin: 6px 0; }
+.sketch b { background: #1D1D1D; width: 45%; height: 6px; }
+.sketch em { height: 14px; background: none; border: 1px solid #CCC; }
+.sk-phone { width: 130px; height: 230px; flex-direction: column; padding: 10px; border-radius: 18px; }
+.sk-top { height: 10px; border-bottom: 1px solid #CCC; margin-bottom: 4px; }
+.sk-lines { flex: 1; padding: 0 4px; }
+.sk-tabs { display: flex; justify-content: space-around; border-top: 1px solid #1D1D1D; padding-top: 8px; }
+.sk-tabs i, .sk-rail i { width: 10px; height: 10px; border: 1px solid #555; background: none; border-radius: 2px; margin: 0; }
+.sk-tabs i.on, .sk-rail i.on { background: #1D1D1D; }
+.sk-tablet { width: 210px; height: 270px; }
+.sk-rail { width: 46px; border-right: 1px solid #1D1D1D; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 18px; }
+.sk-tablet .sk-lines { padding: 14px; }
+.sk-desktop, .sk-laptop { height: 230px; }
+.sk-side { width: 125px; border-right: 1px solid #1D1D1D; padding: 14px; position: relative; }
+.sk-side span { position: absolute; bottom: 14px; left: 14px; right: 30px; height: 12px; border-top: 4px solid #D5D5D5; border-bottom: 4px solid #D5D5D5; }
+.sk-desktop .sk-lines, .sk-laptop .sk-lines { padding: 14px; }
+.sk-panel { width: 150px; border-left: 1.5px dashed #888; padding: 14px; }
+.ptable { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.ptable th, .ptable td { text-align: left; vertical-align: top; padding: 7px 14px 7px 0; border-bottom: 1px solid #E2E2E2; }
+.ptable thead th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #555; border-bottom: 1px solid #1D1D1D; }
+.ptable tbody th { width: 150px; }
+
+/* ---------------------------------------------------------------- screen boards */
+.frames { display: flex; gap: 40px; align-items: flex-start; }
+.frames figure { margin: 0; }
+.frames figcaption { font-size: 18px; color: #555; margin-top: 10px; }
+
+/* device shell */
+.dev { display: flex; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.45; border: 2px solid #1D1D1D; border-radius: 22px; overflow: hidden; position: relative; }
+.dev-desktop { border-radius: 10px; }
+.wire .dev { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+.dev .col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.dev .body { flex: 1; padding: 28px 32px; overflow: hidden; }
+.dev-phone .body { padding: 22px 20px; }
+.dev-desktop .body { padding: 36px 48px; }
+.appbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 60px; padding: 0 20px; border-bottom: 1px solid var(--rule); background: var(--shelf); font-size: 16px; }
+.appbar .r { text-align: right; }
+.appbar span { color: var(--primary); }
+.wire .appbar span { color: var(--ink); }
+.footer { padding: 14px 20px 18px; border-top: 1px solid var(--rule); }
+.footer .b-text { text-align: center; margin: 0 0 10px; }
+
+/* navigation */
+.nicon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; flex: none; }
+.ni { color: var(--muted); }
+.ni.on { color: var(--ink); font-weight: 600; }
+.tabs { display: flex; justify-content: space-around; border-top: 1px solid var(--ink); padding: 10px 0 18px; background: var(--shelf); }
+.tabs .ni { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; }
+.styled .tabs .ni.on { color: var(--primary); }
+.styled .tabs .ni.on .nicon { background: var(--tint); border-radius: 12px; padding: 2px 14px; width: 52px; }
+.rail { width: 88px; border-right: 1.5px solid var(--ink); display: flex; flex-direction: column; align-items: center; gap: 22px; padding-top: 22px; background: var(--shelf); }
+.rail .brand { font-weight: 700; margin-bottom: 10px; }
+.rail .ni { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; width: 100%; border-left: 3px solid transparent; padding: 2px 0; }
+.rail .ni.on { border-left-color: var(--ink); }
+.side { width: 248px; border-right: 1.5px solid var(--ink); padding: 26px 16px; display: flex; flex-direction: column; gap: 4px; background: var(--shelf); }
+.styled .side { border-right: 0; }
+.side .brand { font-size: 20px; font-weight: 700; margin: 0 10px 20px; font-family: var(--serif); }
+.wire .side .brand { font-family: inherit; }
+.side .ni { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 6px; color: var(--ink); }
+.side .ni.on { background: var(--tint); }
+.styled .side .ni.on { color: var(--primary); }
+.side .foot { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 16px; font-size: 13px; color: var(--muted); }
+.side .foot .b { color: var(--ink); font-weight: 700; }
+.panel { width: 300px; border-left: 1px solid var(--rule); padding: 36px 28px; }
+.wire .panel { border-left: 1.5px solid var(--ink); }
+
+/* blocks */
+.b-eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.b-title { font-size: 34px; line-height: 1.15; margin: 0 0 10px; font-weight: 700; }
+.b-title.small { font-size: 24px; }
+.styled .b-title, .styled .b-heading h2, .styled .group, .styled .ruled-title { font-family: var(--serif); font-weight: 600; }
+.b-heading { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 0 8px; }
+.b-heading h2 { font-size: 20px; margin: 0; }
+.b-heading .aside { font-weight: 400; color: var(--muted); }
+.b-text { margin: 0 0 14px; }
+.b-text.muted { color: var(--muted); }
+.b-text.small { font-size: 14px; }
+.link { text-decoration: underline; color: var(--primary); font-weight: 600; }
+.wire .link { font-weight: 400; color: var(--ink); }
+.b-button { margin: 16px 0; }
+.b-buttons { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.b-header { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 20px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 4px; font-weight: 700; font-size: 16px; border: 1.5px solid var(--ink); background: var(--surface); color: var(--ink); }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.btn.ghost { border-color: transparent; background: none; text-decoration: underline; color: var(--primary); }
+.btn.danger { border-color: var(--danger); color: var(--danger); font-weight: 600; }
+.btn.disabled { background: var(--tint); border-color: var(--tint); color: var(--muted); }
+.btn.focused { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+.btn.full { display: flex; width: 100%; min-height: 54px; font-size: 18px; }
+.ico { font-weight: 400; }
+
+.seg { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 6px; margin: 22px 0; }
+.seg .ticks { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.seg.has-marker { padding-top: 24px; }
+.seg .marker { position: absolute; top: 0; height: 40px; border-left: 2px solid var(--ink); z-index: 1; }
+.seg .marker span { position: absolute; top: 0; left: 6px; line-height: 1; font-size: 11px; font-weight: 700; white-space: nowrap; background: var(--surface); }
+.bar { height: 10px; border-radius: 1px; }
+.bar.done { background: var(--ink); }
+.bar.current { background: var(--primary); }
+.wire .bar.current { background: var(--surface); border: 2px solid var(--ink); }
+.bar.progress { background: var(--surface); border: 1.5px solid var(--primary); }
+.wire .bar.progress { background: #CFCFCF; border: 0; }
+.bar.todo { background: var(--surface); border: 1px solid var(--rule); }
+.wire .bar.todo { background: #EDEDED; border: 0; }
+.seglabel { font-size: 15px; margin-top: 8px; }
+.segsub { font-size: 14px; color: var(--muted); }
+.segsub.strong { color: var(--primary); font-weight: 600; }
+.wire .segsub.strong { color: var(--ink); }
+
+.rows { margin: 4px 0 14px; }
+.row { display: flex; gap: 16px; padding: 9px 0; border-top: 1px solid var(--rule); }
+.row > span:first-child { flex: 1; }
+.row .num { min-width: 96px; text-align: right; }
+.row.strong { border-top: 2px solid var(--ink); font-weight: 700; }
+.row.muted { color: var(--muted); font-size: 14px; border-top: 0; padding-top: 2px; }
+.row.indent { padding-left: 16px; color: var(--muted); font-size: 14px; border-top: 0; padding-top: 3px; padding-bottom: 3px; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.list .group { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 22px 0 8px; border-bottom: 2px solid var(--ink); }
+.styled .list .group { text-transform: none; letter-spacing: 0; font-size: 20px; color: var(--ink); }
+.li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); min-height: 56px; }
+.li-title { font-size: 17px; }
+.li-meta { font-size: 14px; color: var(--muted); }
+.li-value { font-weight: 600; }
+.li-value.warn { background: var(--warning-bg); color: var(--warning); padding: 2px 10px; border-radius: 4px; }
+.wire .li-value.warn { border: 1px solid var(--ink); }
+
+.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+.t th { text-align: left; font-weight: 600; color: var(--muted); font-size: 14px; padding: 8px 10px 8px 0; border-bottom: 2px solid var(--ink); }
+.t td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--rule); height: 44px; }
+.t .r { text-align: right; }
+.t tr.hl td { background: var(--tint); font-weight: 600; }
+.t tr.hl td:first-child { box-shadow: inset 3px 0 0 var(--ink); padding-left: 8px; }
+.t tr.grp td { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 16px; }
+.t-foot { display: flex; justify-content: space-between; margin-top: 14px; font-size: 14px; color: var(--muted); }
+.t-foot span:last-child { text-decoration: underline; color: var(--primary); }
+
+.stepper { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 8px; margin-bottom: 10px; }
+.stepper .st { border-top: 5px solid #DDD; padding-top: 6px; font-size: 14px; color: var(--muted); }
+.stepper .st.on { border-top-color: var(--primary); }
+.wire .stepper .st.on { border-top-color: var(--ink); }
+.stepper .st.on:last-of-type, .stepper .st.on + .st:not(.on) { }
+
+.choices { display: flex; flex-direction: column; gap: 14px; margin: 18px 0; }
+.choice { display: flex; gap: 16px; border: 1.5px solid var(--rule); border-radius: 8px; padding: 18px; }
+.choice.on { border: 2.5px solid var(--ink); }
+.choice b { font-size: 18px; }
+.radio { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--muted); flex: none; margin-top: 2px; }
+.choice.on .radio { border: 2px solid var(--ink); background: radial-gradient(var(--ink) 45%, transparent 50%); }
+.check { display: flex; gap: 16px; align-items: flex-start; margin: 22px 0; }
+.check.boxed { border: 1.5px solid var(--muted); border-radius: 8px; padding: 18px; }
+.box { width: 28px; height: 28px; border: 1.5px solid var(--muted); border-radius: 4px; flex: none; }
+.callout { border-left: 4px solid var(--ink); padding: 4px 0 4px 22px; margin: 22px 0; }
+.callout p { margin: 0 0 10px; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+.chip { border-radius: 20px; background: #EEE; padding: 6px 14px; font-size: 14px; }
+.chip.on { background: var(--surface); border: 1.5px solid var(--ink); }
+.styled .chip { background: none; padding-left: 0; color: var(--muted); }
+.styled .chip.on { background: var(--tint); border: 0; border-radius: 4px; padding-left: 14px; color: var(--primary); font-weight: 700; }
+.search { display: flex; gap: 12px; margin: 10px 0; }
+.input { display: flex; align-items: center; min-height: 48px; padding: 0 14px; border: 1.5px solid var(--muted); border-radius: 4px; flex: 1; color: var(--muted); background: var(--surface); }
+.input.select::after { content: '⌄'; margin-left: auto; }
+.filters { display: flex; gap: 12px; margin: 8px 0 14px; }
+.filters label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; flex: 1; }
+.filters label:first-child { flex: 2; }
+.fields { display: flex; gap: 28px; }
+.field { display: flex; flex-direction: column; gap: 4px; margin: 10px 0; flex: 1; }
+.field .hint { font-size: 14px; color: var(--muted); }
+.field .input { color: var(--ink); max-width: 260px; }
+.field.error { border-left: 3px solid var(--danger); padding-left: 14px; }
+.field .err { color: var(--danger); font-weight: 600; font-size: 14px; }
+.field.error .input { border: 2px solid var(--danger); }
+.status { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; font-size: 14px; margin: 18px 0; }
+.status span { display: inline-flex; align-items: center; gap: 7px; }
+.status i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--ink); display: inline-block; }
+.status .st-check i { background: var(--surface); }
+.status .st-check i::after { content: '✓'; font-size: 10px; display: block; text-align: center; line-height: 11px; }
+.status .st-dot { color: var(--primary); font-weight: 700; }
+.status .st-dot i { background: var(--primary); border-color: var(--primary); }
+.status .st-half i { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
+.status .st-dashed i { border-style: dashed; border-color: var(--muted); }
+.status .st-warn { background: var(--warning-bg); color: var(--warning); padding: 3px 10px; border-radius: 4px; font-weight: 600; }
+.status .st-warn i { border-radius: 0; border: 0; width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 12px solid var(--warning); }
+.checklist div { padding: 3px 0; }
+.success .tick { display: inline-flex; width: 76px; height: 76px; border: 2px solid var(--ink); border-radius: 50%; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 18px; }
+.code { font: 600 30px/1.3 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .04em; margin: 4px 0 14px; word-break: break-all; }
+.divider { border: 0; border-top: 1px solid var(--rule); margin: 22px 0; }
+.b-cols { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 48px; }
+.b-unknown { border: 2px dashed red; color: red; padding: 6px; }
+
+/* ---------------------------------------------------------------- visual system */
+.vis { color: var(--ink); }
+.vis .serif { font-family: var(--serif); font-weight: 600; }
+.vis .bh { border-bottom-color: var(--ink); }
+.vis h2 { font-size: 22px; margin: 0 0 10px; }
+.vis-grid h2:not(:first-child) { margin-top: 26px; }
+.vis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; font-family: var(--sans); }
+.ctable { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 8px; }
+.ctable th { text-align: left; font-weight: 600; font-size: 11.5px; color: var(--muted); padding: 4px 6px; border-bottom: 1px solid var(--ink); }
+.ctable td { padding: 6px; border-bottom: 1px solid var(--rule); }
+.ctable .r { text-align: right; white-space: nowrap; }
+.ctable .fail { color: #B00020; font-weight: 700; }
+.sw { display: flex; align-items: center; justify-content: center; width: 34px; height: 20px; border-radius: 3px; border: 1px solid rgba(0,0,0,.08); }
+.sw i { width: 20px; height: 8px; display: block; }
+.rule-note { margin: 4px 0; }
+.tscale { margin-top: 4px; }
+.tscale .tr { display: grid; grid-template-columns: 130px 1fr; gap: 16px; align-items: center; padding: 5px 0; }
+.sig { margin-bottom: 18px; }
+.sig .seg { margin-top: 30px; }
+.comps { font-size: 15px; }
+.comps .b-buttons { margin-bottom: 12px; }
+.comps .btn { font-size: 14px; min-height: 38px; padding: 0 14px; }
+.comps .field .input { min-height: 38px; }
+.comps .t { font-size: 13px; }
+.comps .t td { height: 34px; padding: 6px 8px 6px 0; }
+.comps .status { margin: 10px 0; font-size: 13px; }
+.tokens { display: grid; grid-template-columns: 90px 1fr; gap: 4px 12px; font-size: 12px; margin: 16px 0 0; }
+.tokens dt { color: var(--muted); }
+.tokens dd { margin: 0; }
+
+/* image placeholder and product tiles */
+.img { position: relative; margin: 0 0 14px; width: 100%; border: 1px solid var(--rule); border-radius: 4px; display: flex; align-items: flex-end; justify-content: flex-start; overflow: hidden;
+  background: linear-gradient(to top right, transparent calc(50% - .75px), var(--rule) 50%, transparent calc(50% + .75px)),
+              linear-gradient(to top left, transparent calc(50% - .75px), var(--rule) 50%, transparent calc(50% + .75px)), var(--surface); }
+.styled .img { background: var(--tint); border: 0; }
+.img figcaption { font-size: 13px; color: var(--muted); background: var(--surface); padding: 4px 8px; margin: 10px; border-radius: 3px; }
+.tiles { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 22px 16px; margin: 6px 0 18px; }
+.tile .img { margin-bottom: 10px; align-items: flex-start; }
+.tile-title { font-weight: 600; font-size: 15px; line-height: 1.3; }
+.tile-meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.tile-value { font-size: 15px; margin-top: 4px; }
+.tag { font-size: 12px; font-weight: 700; background: var(--surface); color: var(--ink); padding: 3px 8px; margin: 8px; border-radius: 3px; border: 1px solid var(--ink); }
+.styled .tag { border: 0; color: var(--primary); }
+.tag.warn { border-style: dashed; }
+.styled .tag.warn { color: var(--warning); background: var(--warning-bg); }
+
+</style>
+</head>
+<body>
+
+<section class="board" data-name="Information architecture" data-slug="information-architecture">
+  <header class="bh">
+    <div class="eyebrow">Linden &amp; Loom · Step 1 of 3 · Structure</div>
+    <div class="bh-row">
+      <div><h1>Information architecture</h1><p class="lede">Five sections, ordered by how often a shopper opens them. The path from a photo to a size to paying is the shortest one. Visual style comes in step 2.</p></div>
+      <div class="legend"><span><span class="mark" title="First release">1</span> First release</span><span><span class="mark next" title="Next release">2</span> Next release</span></div>
+    </div>
+  </header>
+  <div class="ia" style="--n: 5">
+    <div class="sec">
+      <code>/</code>
+      <h2>Home</h2>
+<p class="q">What&#39;s new, and what&#39;s worth a look today?</p>      <div class="pg"><span class="mark" title="First release">1</span><div><b>Home</b><span>This week&#39;s edit, new in, shop by category</span></div></div>
+      <div class="pg"><span class="mark" title="First release">1</span><div><b>Search</b><code>/search</code><span>Results with your size already set</span></div></div>
+    </div>
+    <div class="sec">
+      <code>/shop</code>
+      <h2>Shop</h2>
+<p class="q">What do you have in my size?</p>      <div class="pg"><span class="mark" title="First release">1</span><div><b>Category</b><code>/shop/:category</code><span>Filter by size, colour and price</span></div></div>
+      <div class="pg"><span class="mark" title="First release">1</span><div><b>Product</b><code>/shop/p/:slug</code><span>Photos, sizes with stock, fit, Goes with</span></div></div>
+      <div class="pg"><span class="mark" title="First release">1</span><div><b>Size guide</b><code>/shop/size-guide</code><span>Measurements in cm and inches</span></div></div>
+      <div class="pg"><span class="mark next" title="Next release">2</span><div><b>Saved items</b><code>/shop/saved</code><span>Hearted pieces, with price drops</span></div></div>
+    </div>
+    <div class="sec">
+      <code>/bag</code>
+      <h2>Bag</h2>
+<p class="q">What am I buying, and what will it cost?</p>      <div class="pg"><span class="mark" title="First release">1</span><div><b>Bag</b><span>Change size or quantity; delivery cost shown</span></div></div>
+      <div class="pg"><span class="mark" title="First release">1</span><div><b>Checkout</b><code>/checkout</code><span>Collect or deliver, details, pay</span></div></div>
+      <div class="pg"><span class="mark" title="First release">1</span><div><b>Order confirmed</b><code>/checkout/done</code><span>Order number, when and where</span></div></div>
+    </div>
+    <div class="sec">
+      <code>/orders</code>
+      <h2>Orders</h2>
+<p class="q">Where is my order, and can I send it back?</p>      <div class="pg"><span class="mark" title="First release">1</span><div><b>Orders</b><span>Newest first, status in words</span></div></div>
+      <div class="pg"><span class="mark" title="First release">1</span><div><b>Order</b><code>/orders/:id</code><span>Tracking, collection code, invoice</span></div></div>
+      <div class="pg"><span class="mark" title="First release">1</span><div><b>Start a return</b><code>/orders/:id/return</code><span>Items and a reason, then a drop-off code</span></div></div>
+      <div class="pg"><span class="mark next" title="Next release">2</span><div><b>Swap a size</b><code>/orders/:id/swap</code><span>Swap sizes in one step</span></div></div>
+    </div>
+    <div class="sec">
+      <code>/account</code>
+      <h2>Account</h2>
+<p class="q">Who you are to the shop.</p>      <div class="pg"><span class="mark" title="First release">1</span><div><b>Details and addresses</b><code>/account/details</code></div></div>
+      <div class="pg"><span class="mark next" title="Next release">2</span><div><b>My sizes</b><code>/account/sizes</code><span>Pre-filters every category</span></div></div>
+      <div class="pg"><span class="mark next" title="Next release">2</span><div><b>Notifications</b><span>Back in stock, order ready, price drops</span></div></div>
+    </div>
+  </div>
+  <div class="journeys"><div class="label">Main journeys</div>
+    <div class="jr"><b>Buy something in my size</b><div class="steps">
+<span class="step">Home edit</span>
+<span class="arr">→</span><span class="step">Category</span>
+<span class="arr">→</span><span class="step">Filter by size</span>
+<span class="arr">→</span><span class="step">Product</span>
+<span class="arr">→</span><span class="step">Add to bag</span>
+<span class="arr">→</span><span class="step">Checkout</span>
+<span class="arr">→</span><span class="step end">Order confirmed</span>
+    </div></div>
+    <div class="jr"><b>My size has sold out</b><div class="steps">
+<span class="step">Product</span>
+<span class="arr">→</span><span class="step end">Sold out in M, see similar</span>
+<span class="or">or</span><span class="step next">Notify me</span>
+<span class="arr">→</span><span class="step next">Back in stock</span>
+<span class="arr">→</span><span class="step next">Buy from the text</span>
+    </div></div>
+    <div class="jr"><b>Send something back</b><div class="steps">
+<span class="step">Orders</span>
+<span class="arr">→</span><span class="step">Order</span>
+<span class="arr">→</span><span class="step">Start a return</span>
+<span class="arr">→</span><span class="step">Choose a reason</span>
+<span class="arr">→</span><span class="step end">Drop-off code</span>
+    </div></div>
+  </div>
+  <div class="notes" style="--n: 4"><div><div class="label">Cross-links</div><p>A product shows what Goes with it. An order links back to each product, so buying again is one tap. The Home edit opens a category with filters set.</p></div><div><div class="label">Outside the sections</div><p>Sign in, and guest checkout. The shop page with address and hours. Not found. Payment declined, saying what to try next.</p></div><div><div class="label">Owner side</div><p>Stock, prices, orders and returns live in an owner dashboard. Chapter 04 of website-blueprint plans that side.</p></div><div><div class="label">The API needs two additions</div><p>1. Stock per size in the category list, so sold-out sizes can be filtered. 2. An order status for &#34;ready to collect&#34;.</p></div></div>
+</section>
+
+<section class="board" data-name="Navigation by screen size" data-slug="navigation-by-screen-size">
+  <header class="bh">
+    <div class="eyebrow">How the same structure adapts</div>
+    <h1>Navigation by screen size</h1>
+<p class="lede">Shoppers browse on their phones, often in short bursts, so the phone gets the most care. Tablets are for slower browsing on the sofa; laptops are where bigger baskets get checked out.</p>  </header>
+  <div class="devices">
+    <div class="devc devc-phone">
+      <div class="sketch sk-phone">
+<div class="sk-top"></div><div class="sk-lines"><i></i><i></i><i></i><i></i></div><div class="sk-tabs"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+      </div>
+      <h3>Phone · under 768</h3>
+      <p>Bottom tab bar, five labelled tabs. The bag count is always visible, and Add to bag stays pinned on a product.</p>
+    </div>
+    <div class="devc devc-tablet">
+      <div class="sketch sk-tablet">
+<div class="sk-rail"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="sk-lines"><b></b><i></i><i></i><i></i><i></i></div>
+      </div>
+      <h3>Tablet · 768 to 1199</h3>
+      <p>An 88 px rail. Three products per row, and the bag opens as a side sheet so browsing isn&#39;t lost.</p>
+    </div>
+    <div class="devc devc-desktop">
+      <div class="sketch sk-desktop">
+<div class="sk-side"><b></b><b></b><i></i><i></i><i></i><i></i><span></span></div><div class="sk-lines"><b></b><em></em><i></i><i></i><i></i><i></i></div><div class="sk-panel"><b></b><i></i><i></i></div>      </div>
+      <h3>Laptop 1200 to 1599 · Desktop 1600 and up</h3>
+      <p>A 248 px sidebar. Four products per row, photos large on the product page with details beside them.</p>
+    </div>
+  </div>
+  <table class="ptable"><thead><tr><th>Pattern</th><th>Phone</th><th>Tablet</th><th>Laptop and desktop</th></tr></thead><tbody>
+<tr><th>Page actions</th><td>One primary action pinned at the bottom; the rest in the header</td><td>Primary and one secondary action in the header</td><td>All actions in the header, primary rightmost</td></tr><tr><th>Product grid</th><td>Two per row; price and any stock warning under each photo</td><td>Three per row</td><td>Four per row; a second photo on hover, never information that only hover reveals</td></tr><tr><th>Filters</th><td>Filters button opens a bottom sheet with size first; active filters show as removable chips</td><td>Filters button opens a popover; chips below the heading</td><td>Inline filter bar; every choice visible</td></tr><tr><th>Product photos</th><td>Full width, swipe through, with a count like 1 of 5</td><td colspan="2">Photos on the left, details on the right; Add to bag always in view</td></tr><tr><th>Bag</th><td>Its own page from the tab bar</td><td>Side sheet over the page you were on</td><td>Right panel over the page you were on</td></tr><tr><th>Checkout</th><td>Full-screen task; tabs hidden; Exit at top right</td><td colspan="2">A centred 560 px column with a step indicator; navigation hidden behind an Exit link</td></tr>  </tbody></table>
+</section>
+
+<section class="board" data-name="Home, phone and tablet" data-slug="home-phone-and-tablet">
+  <header class="bh">
+    <div class="eyebrow">Step 1 · Wireframes · <code>/</code></div>
+    <h1>Home, phone and tablet</h1>
+<p class="lede">One edit at the top, then what&#39;s new, then every way into the shop. Nothing to sign in to before browsing.</p>  </header>
+  <div class="frames wire" style="--ink: #1F1F1F; --muted: #6B6B6B; --primary: #1F1F1F; --primary-ink: #FFFFFF; --tint: #EFEFEF; --surface: #FFFFFF; --shelf: #FFFFFF; --rule: #DADADA; --danger: #1F1F1F; --warning: #1F1F1F; --warning-bg: #EFEFEF;  zoom: 0.5915">
+    <figure><div class="dev dev-phone" style="width: 390px; height: 844px">
+  <div class="col">
+<div class="appbar"><span>Linden &amp; Loom</span><b></b><span class="r">Bag (2)</span></div>    <main class="body"><div class="search"><span class="input">⌕ Search jumpers, coats, sizes</span></div>
+<figure class="img" style="aspect-ratio: 2 / 1"><figcaption>Winter knitwear, this week&#39;s edit</figcaption></figure>
+<div class="b-heading"><h2>New in</h2><span class="link">See all</span></div>
+<div class="tiles" style="--n: 2"><div class="tile">
+  <figure class="img" style="aspect-ratio: 4 / 5"><span class="tag">New</span></figure>
+  <div class="tile-title">Fisherman rib jumper</div><div class="tile-meta">Undyed wool</div><div class="num tile-value">£85</div></div><div class="tile">
+  <figure class="img" style="aspect-ratio: 4 / 5"><span class="tag warn">2 left in M</span></figure>
+  <div class="tile-title">Waxed field coat</div><div class="tile-meta">Olive</div><div class="num tile-value">£160</div></div></div>
+<div class="b-heading"><h2>Shop by</h2></div>
+<div class="chips"><span class="chip">Knitwear</span><span class="chip">Coats</span><span class="chip">Shirts</span><span class="chip">Trousers</span><span class="chip">Accessories</span></div>
+</main>
+<nav class="tabs"><div class="ni on"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Home</span></div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Shop</span></div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Bag</span></div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Orders</span></div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Account</span></div></nav>  </div>
+</div>
+</figure>
+    <figure><div class="dev dev-tablet" style="width: 820px; height: 1180px">
+  <nav class="rail"><div class="brand">LL</div><div class="ni on"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Home</span></div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Shop</span></div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Bag</span></div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Orders</span></div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Account</span></div></nav>
+  <div class="col">
+    <main class="body"><div class="b-header"><div><div class="b-eyebrow">This week&#39;s edit</div><h1 class="b-title">Winter knitwear</h1><p class="b-text">Heavy wools and soft brushed cottons, made in small runs.</p></div>
+<div class="b-buttons"><span class="btn primary">Shop knitwear</span>
+</div></div>
+<figure class="img" style="aspect-ratio: 16 / 7"><figcaption>Edit photo</figcaption></figure>
+<div class="b-heading"><h2>New in</h2><span class="link">See all</span></div>
+<div class="tiles" style="--n: 3"><div class="tile">
+  <figure class="img" style="aspect-ratio: 4 / 5"><span class="tag">New</span></figure>
+  <div class="tile-title">Fisherman rib jumper</div><div class="tile-meta">Undyed wool</div><div class="num tile-value">£85</div></div><div class="tile">
+  <figure class="img" style="aspect-ratio: 4 / 5"><span class="tag warn">2 left in M</span></figure>
+  <div class="tile-title">Waxed field coat</div><div class="tile-meta">Olive</div><div class="num tile-value">£160</div></div><div class="tile">
+  <figure class="img" style="aspect-ratio: 4 / 5"></figure>
+  <div class="tile-title">Brushed flannel shirt</div><div class="tile-meta">Rust check</div><div class="num tile-value">£68</div></div></div>
+<div class="callout"><p>Free click and collect from our shop on Hollins Lane, usually ready in 2 hours.</p><span class="link">Opening hours</span></div>
+</main>
+  </div>
+</div>
+</figure>
+  </div>
+</section>
+<section class="board" data-name="Knitwear, laptop" data-slug="knitwear-laptop">
+  <header class="bh">
+    <div class="eyebrow">Step 1 · Wireframes · <code>/shop/knitwear</code></div>
+    <h1>Knitwear, laptop</h1>
+<p class="lede">Size first, because &#34;do you have it in my size?&#34; decides everything else. Sold-out sizes are filtered out, not shown and then refused.</p>  </header>
+  <div class="frames wire" style="--ink: #1F1F1F; --muted: #6B6B6B; --primary: #1F1F1F; --primary-ink: #FFFFFF; --tint: #EFEFEF; --surface: #FFFFFF; --shelf: #FFFFFF; --rule: #DADADA; --danger: #1F1F1F; --warning: #1F1F1F; --warning-bg: #EFEFEF;  zoom: 0.7756">
+    <figure><div class="dev dev-desktop" style="width: 1440px; height: 900px">
+  <nav class="side"><div class="brand">Linden &amp; Loom</div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Home</span></div><div class="ni on"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Shop</span></div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Bag</span></div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Orders</span></div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Account</span></div>    <div class="foot"><div class="b">Linden &amp; Loom</div><div class="">Hollins Lane shop</div><div class="">Ana Reyes</div></div></nav>
+  <div class="col">
+    <main class="body"><div class="b-header"><div><h1 class="b-title small">Knitwear</h1></div>
+<div class="b-buttons"><span class="btn secondary">Size guide</span>
+</div></div>
+<div class="filters"><label><span>Size</span><span class="input select">M</span></label><label><span>Colour</span><span class="input select">All</span></label><label><span>Price</span><span class="input select">Any</span></label><label><span>Sort</span><span class="input select">Newest</span></label></div>
+<div class="chips"><span class="chip on">Size M ×</span></div>
+<p class="b-text small">18 pieces in size M. Prices include VAT.</p>
+<div class="tiles" style="--n: 4"><div class="tile">
+  <figure class="img" style="aspect-ratio: 4 / 5"><span class="tag">New</span></figure>
+  <div class="tile-title">Fisherman rib jumper</div><div class="tile-meta">Undyed wool</div><div class="num tile-value">£85</div></div><div class="tile">
+  <figure class="img" style="aspect-ratio: 4 / 5"></figure>
+  <div class="tile-title">Shetland crew</div><div class="tile-meta">Bottle green</div><div class="num tile-value">£95</div></div><div class="tile">
+  <figure class="img" style="aspect-ratio: 4 / 5"><span class="tag warn">Last one in M</span></figure>
+  <div class="tile-title">Lambswool cardigan</div><div class="tile-meta">Oatmeal</div><div class="num tile-value">£110</div></div><div class="tile">
+  <figure class="img" style="aspect-ratio: 4 / 5"></figure>
+  <div class="tile-title">Merino roll neck</div><div class="tile-meta">Charcoal</div><div class="num tile-value">£78</div></div></div>
+</main>
+  </div>
+</div>
+</figure>
+  </div>
+</section>
+<section class="board" data-name="Product and checkout, phone" data-slug="product-and-checkout-phone">
+  <header class="bh">
+    <div class="eyebrow">Step 1 · Wireframes · <code>/shop/p/:slug · /checkout</code></div>
+    <h1>Product and checkout, phone</h1>
+<p class="lede">Sizes show stock before you tap them. Checkout is three steps, one decision each, and the last one restates the total before anything is paid.</p>  </header>
+  <div class="frames wire" style="--ink: #1F1F1F; --muted: #6B6B6B; --primary: #1F1F1F; --primary-ink: #FFFFFF; --tint: #EFEFEF; --surface: #FFFFFF; --shelf: #FFFFFF; --rule: #DADADA; --danger: #1F1F1F; --warning: #1F1F1F; --warning-bg: #EFEFEF;  zoom: 0.827">
+    <figure><div class="dev dev-phone" style="width: 390px; height: 844px">
+  <div class="col">
+<div class="appbar"><span>‹ Knitwear</span><b></b><span class="r">Bag (2)</span></div>    <main class="body"><figure class="img" style="aspect-ratio: 4 / 5"><figcaption>Photo 1 of 5, swipe for more</figcaption></figure>
+<h1 class="b-title small">Fisherman rib jumper</h1>
+<p class="b-text">£85 · Undyed British wool</p>
+<div class="b-heading"><h2>Size</h2><span class="link">Size guide</span></div>
+<div class="seg" style="--n: 5">
+  <div class="segcell">
+    <div class="bar todo"></div>
+    <div class="seglabel"><b>XS</b></div>
+<div class="segsub">Sold out</div>  </div>
+  <div class="segcell">
+    <div class="bar done"></div>
+    <div class="seglabel"><b>S</b></div>
+<div class="segsub">In stock</div>  </div>
+  <div class="segcell">
+    <div class="bar current"></div>
+    <div class="seglabel"><b>M</b></div>
+<div class="segsub strong">Your size</div>  </div>
+  <div class="segcell">
+    <div class="bar progress"></div>
+    <div class="seglabel"><b>L</b></div>
+<div class="segsub">2 left</div>  </div>
+  <div class="segcell">
+    <div class="bar done"></div>
+    <div class="seglabel"><b>XL</b></div>
+<div class="segsub">In stock</div>  </div>
+</div>
+
+</main>
+<div class="footer"><div class="b-button"><span class="btn primary full">Add M to bag · £85</span>
+</div>
+</div>  </div>
+</div>
+</figure>
+    <figure><div class="dev dev-phone" style="width: 390px; height: 844px">
+  <div class="col">
+<div class="appbar"><span></span><b>Checkout</b><span class="r">Exit ✕</span></div>    <main class="body"><div class="stepper" style="--n: 3"><div class="st on"></div><div class="st"></div><div class="st"></div></div>
+<div class="b-text muted small">Step 1 of 3</div><h1 class="b-title small">How would you like it?</h1>
+<div class="choices"><div class="choice on"><span class="radio"></span><div><b>Collect from Hollins Lane</b><div>Free, usually ready in 2 hours</div></div></div><div class="choice"><span class="radio"></span><div><b>Standard delivery</b><div>£4.50, 2 to 3 working days</div></div></div><div class="choice"><span class="radio"></span><div><b>Next-day delivery</b><div>£7.95, order by 9pm</div></div></div></div>
+</main>
+<div class="footer"><div class="b-button"><span class="btn primary full">Continue</span>
+</div>
+</div>  </div>
+</div>
+</figure>
+    <figure><div class="dev dev-phone" style="width: 390px; height: 844px">
+  <div class="col">
+<div class="appbar"><span>‹ Back</span><b>Checkout</b><span class="r">Exit</span></div>    <main class="body"><div class="stepper" style="--n: 3"><div class="st on"></div><div class="st on"></div><div class="st on"></div></div>
+<div class="b-text muted small">Step 3 of 3</div><h1 class="b-title small">Check and pay</h1>
+<div class="rows">  <div class="row"><span>Fisherman rib jumper, M</span><span class="num">£85</span></div>
+  <div class="row"><span>Wool beanie, one size</span><span class="num">£28</span></div>
+  <div class="row"><span>Collect from Hollins Lane</span><span class="num">Free</span></div>
+  <div class="row strong"><span>Total</span><span class="num">£113</span></div>
+</div>
+<p class="b-text muted small">Free returns within 30 days, in the shop or by post.</p>
+</main>
+<div class="footer"><div class="b-button"><span class="btn primary full">Pay £113</span>
+</div>
+</div>  </div>
+</div>
+</figure>
+  </div>
+</section>
+
+<section class="board vis" data-name="Visual system" data-slug="visual-system" style="--ink: #1F1A17; --muted: #5C554F; --primary: #2E4B3C; --primary-ink: #FFFFFF; --tint: #E6EEE8; --surface: #FFFFFF; --shelf: #F6F2EC; --rule: #E4DED6; --danger: #B42318; --warning: #8A4B00; --warning-bg: #EFEFEF; ">
+  <header class="bh">
+    <div class="eyebrow">Linden &amp; Loom · Step 2 of 3 · Visual system</div>
+    <div class="bh-row">
+      <div><h1 class="serif">Linden &amp; Loom visual system</h1><p class="lede">Oat and warm stone, one forest green for actions, and sizes drawn as a strip.</p></div>
+<p class="legend small">Every text colour passes WCAG AA on white (checked by the generator). Sold out, low stock and your size are always words, never colour alone.</p>    </div>
+  </header>
+  <div class="vis-grid">
+    <div>
+      <h2 class="serif">Colour</h2>
+      <table class="ctable"><thead><tr><th></th><th>Token</th><th>Used for</th><th class="r">On white</th></tr></thead><tbody>
+<tr><td><span class="sw" style="background: #1F1A17"></span></td>
+        <td><b>Charcoal</b> #1F1A17</td><td>Text, totals rule, sizes in stock</td><td class="r">17.2 : 1</td></tr><tr><td><span class="sw" style="background: #5C554F"></span></td>
+        <td><b>Stone</b> #5C554F</td><td>Secondary text, captions, prices on tiles</td><td class="r">7.3 : 1</td></tr><tr><td><span class="sw" style="background: #2E4B3C"></span></td>
+        <td><b>Forest</b> #2E4B3C</td><td>Primary actions, links, your size</td><td class="r">9.6 : 1</td></tr><tr><td><span class="sw" style="background: #E6EEE8"></span></td>
+        <td><b>Sage tint</b> #E6EEE8</td><td>Selected filter, current nav item, photo backdrop</td><td class="r">fill only</td></tr><tr><td><span class="sw" style="background: #F6F2EC"></span></td>
+        <td><b>Oat</b> #F6F2EC</td><td>Navigation, sheets behind content</td><td class="r">fill only</td></tr><tr><td><span class="sw" style="background: #E4DED6"></span></td>
+        <td><b>Rule</b> #E4DED6</td><td>Row dividers; input borders use Stone</td><td class="r">line only</td></tr><tr><td><span class="sw" style="background: #8A4B00"></span></td>
+        <td><b>Amber</b> #8A4B00</td><td>Low stock, last one</td><td class="r">6.8 : 1</td></tr><tr><td><span class="sw" style="background: #B42318"></span></td>
+        <td><b>Red</b> #B42318</td><td>Errors and payment problems only</td><td class="r">6.6 : 1</td></tr>      </tbody></table>
+<p class="small muted rule-note">Stock is never green and red. &#34;Sold out&#34; and &#34;2 left&#34; are words; amber is for low stock only.</p><p class="small muted rule-note">Green means &#34;do this&#34; (Add to bag, Pay) or &#34;this is yours&#34; (your size). Nothing else.</p>      <h2 class="serif">Type</h2>
+      <div class="tscale">        <div class="tr"><div class="small muted">Page title<br>Serif, 34/40, 600</div>
+        <div style="font-family: var(--serif); font-size: 34px; line-height: 40px; font-weight: 600;">Fisherman rib jumper</div></div>
+        <div class="tr"><div class="small muted">Section<br>Serif, 22/28, 600</div>
+        <div style="font-family: var(--serif); font-size: 22px; line-height: 28px; font-weight: 600;">Goes with</div></div>
+        <div class="tr"><div class="small muted">Price and key figure<br>Sans, 28/34, 600</div>
+        <div style="font-family: var(--sans); font-size: 28px; line-height: 34px; font-weight: 600; font-variant-numeric: tabular-nums;">£113</div></div>
+        <div class="tr"><div class="small muted">Label<br>Sans, 16/24, 600</div>
+        <div style="font-family: var(--sans); font-size: 16px; line-height: 24px; font-weight: 600;">Collect from Hollins Lane</div></div>
+        <div class="tr"><div class="small muted">Body and tables<br>Sans, 16/24, 400</div>
+        <div style="font-family: var(--sans); font-size: 16px; line-height: 24px; font-weight: 400;">Relaxed fit, size down for a closer fit.</div></div>
+        <div class="tr"><div class="small muted">Caption<br>Sans, 14/20, 400</div>
+        <div style="font-family: var(--sans); font-size: 14px; line-height: 20px; font-weight: 400; color: var(--muted);">Undyed wool · £85</div></div>
+</div>
+    </div>
+    <div>
+      <h2 class="serif">The size strip</h2>
+<p class="small muted">The one signature element. Every size in a row, each with its stock in words, and yours picked out in green once you&#39;ve chosen it. It sits under the photos on every product and inside the size filter.</p>      <div class="sig"><div class="seg" style="--n: 5">
+  <div class="segcell">
+    <div class="bar todo"></div>
+    <div class="seglabel"><b>XS</b></div>
+<div class="segsub">Sold out</div>  </div>
+  <div class="segcell">
+    <div class="bar done"></div>
+    <div class="seglabel"><b>S</b></div>
+<div class="segsub">In stock</div>  </div>
+  <div class="segcell">
+    <div class="bar current"></div>
+    <div class="seglabel"><b>M</b></div>
+<div class="segsub strong">Your size</div>  </div>
+  <div class="segcell">
+    <div class="bar progress"></div>
+    <div class="seglabel"><b>L</b></div>
+<div class="segsub">2 left</div>  </div>
+  <div class="segcell">
+    <div class="bar done"></div>
+    <div class="seglabel"><b>XL</b></div>
+<div class="segsub">In stock</div>  </div>
+</div>
+</div>
+      <h2 class="serif">Components</h2>
+      <div class="comps"><div class="b-buttons"><span class="btn primary">Add to bag · £85</span>
+<span class="btn secondary">Filters</span>
+<span class="btn ghost">Keep shopping</span>
+<span class="btn danger">Remove from bag</span>
+<span class="btn disabled">Sold out</span>
+</div>
+<div class="b-buttons"><span class="btn focused">Focused</span>
+</div>
+<div class="fields"><div class="field"><b>Email</b><div class="hint">For your receipt and collection text</div><span class="input">ana.reyes@•••</span></div>
+<div class="field error"><b>Postcode</b><div class="err">Enter a full postcode, like LS6 2AB</div><span class="input">LS6</span></div>
+</div>
+<div class="status"><span class="st-check"><i></i>In stock</span><span class="st-dot"><i></i>Your size</span><span class="st-half"><i></i>2 left</span><span class="st-dashed"><i></i>Sold out</span><span class="st-warn"><i></i>Last one</span></div>
+</div>
+      <dl class="tokens"><dt>Spacing</dt><dd>4, 8, 12, 16, 24, 32, 48 px</dd><dt>Corners</dt><dd>4 px on photos and controls, 12 px on sheets; quiet, like a shop label</dd><dt>Photos</dt><dd>4:5 for products, 16:7 for edits; one backdrop colour so the clothes lead</dd><dt>Targets</dt><dd>48 px minimum on phone; size buttons never closer than 8 px</dd></dl>
+    </div>
+  </div>
+</section>
+
+<section class="board" data-name="Product, laptop" data-slug="product-laptop">
+  <header class="bh">
+    <div class="eyebrow">Step 3 · Screens in the visual system · <code>/shop/p/:slug</code></div>
+    <h1>Product, laptop</h1>
+<p class="lede">The same structure as the phone, in oat and forest green. Photos lead, the size strip is the signature, and Add to bag never scrolls away.</p>  </header>
+  <div class="frames styled" style="--ink: #1F1A17; --muted: #5C554F; --primary: #2E4B3C; --primary-ink: #FFFFFF; --tint: #E6EEE8; --surface: #FFFFFF; --shelf: #F6F2EC; --rule: #E4DED6; --danger: #B42318; --warning: #8A4B00; --warning-bg: #EFEFEF;  zoom: 0.7756">
+    <figure><div class="dev dev-desktop" style="width: 1440px; height: 900px">
+  <nav class="side"><div class="brand">Linden &amp; Loom</div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Home</span></div><div class="ni on"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Shop</span></div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Bag</span></div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Orders</span></div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Account</span></div>    <div class="foot"><div class="b">Linden &amp; Loom</div><div class="">Hollins Lane shop</div><div class="">Ana Reyes</div></div></nav>
+  <div class="col">
+    <main class="body"><div class="b-cols" style="--n: 2"><div><figure class="img" style="aspect-ratio: 4 / 5"><figcaption>Photo 1 of 5</figcaption></figure>
+</div><div><div class="b-eyebrow">Knitwear · New in</div>
+<h1 class="b-title">Fisherman rib jumper</h1>
+<p class="b-text">£85 · Undyed British wool, knitted in Scotland</p>
+<div class="b-heading"><h2>Size</h2><span class="link">Size guide</span></div>
+<div class="seg" style="--n: 5">
+  <div class="segcell">
+    <div class="bar todo"></div>
+    <div class="seglabel"><b>XS</b></div>
+<div class="segsub">Sold out</div>  </div>
+  <div class="segcell">
+    <div class="bar done"></div>
+    <div class="seglabel"><b>S</b></div>
+<div class="segsub">In stock</div>  </div>
+  <div class="segcell">
+    <div class="bar current"></div>
+    <div class="seglabel"><b>M</b></div>
+<div class="segsub strong">Your size</div>  </div>
+  <div class="segcell">
+    <div class="bar progress"></div>
+    <div class="seglabel"><b>L</b></div>
+<div class="segsub">2 left</div>  </div>
+  <div class="segcell">
+    <div class="bar done"></div>
+    <div class="seglabel"><b>XL</b></div>
+<div class="segsub">In stock</div>  </div>
+</div>
+
+<div class="b-button"><span class="btn primary full">Add M to bag · £85</span>
+</div>
+<div class="rows">  <div class="row"><span>Fit</span><span class="num">Relaxed, size down for a closer fit</span></div>
+  <div class="row"><span>Fabric</span><span class="num">100% wool</span></div>
+  <div class="row"><span>Care</span><span class="num">Hand wash cold</span></div>
+</div>
+<p class="b-text muted small">Free returns within 30 days, in the shop or by post.</p>
+</div></div>
+</main>
+  </div>
+<aside class="panel"><div class="b-heading"><h2>Goes with</h2></div>
+<div class="list"><div class="li"><div><div class="li-title">Wool beanie</div><div class="li-meta">Oatmeal · one size</div></div><div class="num li-value">£28</div></div><div class="li"><div><div class="li-title">Wide cord trousers</div><div class="li-meta">Tobacco</div></div><div class="num li-value">£92</div></div><div class="li"><div><div class="li-title">Brushed flannel shirt</div><div class="li-meta">Rust check</div></div><div class="num li-value">£68</div></div></div>
+<div class="b-buttons"><span class="btn secondary">See the full edit</span>
+</div>
+</aside></div>
+</figure>
+  </div>
+</section>
+<section class="board" data-name="Category and order confirmed, phone" data-slug="category-and-order-confirmed-phone">
+  <header class="bh">
+    <div class="eyebrow">Step 3 · Screens in the visual system · <code>/shop/:category · /checkout/done</code></div>
+    <h1>Category and order confirmed, phone</h1>
+<p class="lede">Stock warnings are words in amber, never colour alone. An order ends on a code the shopper shows at the till.</p>  </header>
+  <div class="frames styled" style="--ink: #1F1A17; --muted: #5C554F; --primary: #2E4B3C; --primary-ink: #FFFFFF; --tint: #E6EEE8; --surface: #FFFFFF; --shelf: #F6F2EC; --rule: #E4DED6; --danger: #B42318; --warning: #8A4B00; --warning-bg: #EFEFEF;  zoom: 0.827">
+    <figure><div class="dev dev-phone" style="width: 390px; height: 844px">
+  <div class="col">
+    <main class="body"><div class="b-header"><div><h1 class="b-title small">Knitwear</h1></div>
+<div class="b-buttons"><span class="btn secondary">Filters</span>
+</div></div>
+<div class="chips"><span class="chip on">Size M ×</span></div>
+<div class="tiles" style="--n: 2"><div class="tile">
+  <figure class="img" style="aspect-ratio: 4 / 5"><span class="tag">New</span></figure>
+  <div class="tile-title">Fisherman rib jumper</div><div class="tile-meta">Undyed wool</div><div class="num tile-value">£85</div></div><div class="tile">
+  <figure class="img" style="aspect-ratio: 4 / 5"></figure>
+  <div class="tile-title">Shetland crew</div><div class="tile-meta">Bottle green</div><div class="num tile-value">£95</div></div><div class="tile">
+  <figure class="img" style="aspect-ratio: 4 / 5"><span class="tag warn">Last one</span></figure>
+  <div class="tile-title">Lambswool cardigan</div><div class="tile-meta">Oatmeal</div><div class="num tile-value">£110</div></div><div class="tile">
+  <figure class="img" style="aspect-ratio: 4 / 5"></figure>
+  <div class="tile-title">Merino roll neck</div><div class="tile-meta">Charcoal</div><div class="num tile-value">£78</div></div></div>
+</main>
+<nav class="tabs"><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Home</span></div><div class="ni on"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Shop</span></div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Bag</span></div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Orders</span></div><div class="ni"><svg class="nicon" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3"/></svg><span>Account</span></div></nav>  </div>
+</div>
+</figure>
+    <figure><div class="dev dev-phone" style="width: 390px; height: 844px">
+  <div class="col">
+<div class="appbar"><span></span><b>Order confirmed</b><span class="r"></span></div>    <main class="body"><div class="success"><span class="tick">✓</span></div>
+<h1 class="b-title small">Thanks, Ana. Your order is in.</h1>
+<p class="b-text">We&#39;ll text you when it&#39;s ready to collect, usually within 2 hours.</p>
+<p class="b-text muted small">Collection code</p>
+<div class="code">LL 20471</div>
+<div class="rows">  <div class="row"><span>Collect from</span><span class="num">4 Hollins Lane</span></div>
+  <div class="row"><span>Open today</span><span class="num">9am to 6pm</span></div>
+  <div class="row strong"><span>Paid</span><span class="num">£113</span></div>
+</div>
+</main>
+<div class="footer"><div class="b-button"><span class="btn primary full">Track this order</span>
+</div>
+<div class="b-button"><span class="btn ghost full">Keep shopping</span>
+</div>
+</div>  </div>
+</div>
+</figure>
+  </div>
+</section>
+
+</body>
+</html>

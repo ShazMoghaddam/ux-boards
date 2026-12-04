@@ -38,7 +38,7 @@ jobs:
             python generator/generate.py build "$ex"spec.yaml -o "_site/$name"
           done
           touch _site/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
